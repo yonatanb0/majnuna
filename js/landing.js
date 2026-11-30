@@ -1,7 +1,7 @@
 // MAJNUNA landing — rings fly in an arch across the hammam; the one in the middle tells its story.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildRing, HER_RINGS } from './rings-her.js';
+import { buildRing, HER_RINGS } from './rings-her.js?v=13';
 
 /* =====================================================================
    THE RINGS
@@ -269,7 +269,7 @@ function frame(now) {
     let bottomY;
     if (mid) { midBox.setFromObject(mid.pivot); bottomY = (-new THREE.Vector3(mid.pivot.position.x, midBox.min.y, midBox.max.z).project(camera).y * .5 + .5) * H; }
     else { const c = place(0); bottomY = (-new THREE.Vector3(c.p.x, c.p.y - 1.95 * c.s, c.p.z).project(camera).y * .5 + .5) * H; }
-    labelTop += (Math.min(bottomY + 14, H - label.offsetHeight - 90) - labelTop) * .2;
+    labelTop += (Math.min(bottomY + 46, H - label.offsetHeight - 100) - labelTop) * .2;   // a clear gap below the ring
     label.style.top = labelTop + 'px';
   }
 

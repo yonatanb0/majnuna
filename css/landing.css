@@ -186,3 +186,31 @@ body::before { display: none; }
   .rl-price { font-size: 19px; }
   .rl-add { height: 38px; padding: 0 18px; font-size: 13px; }
 }
+
+/* the label: smaller, half see-through, so the rings flying behind it stay visible */
+.rl-plaque {
+  background: rgba(236, 220, 192, .5);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1);
+  border-color: rgba(26, 39, 29, .55);
+  box-shadow: 3px 3px 0 rgba(26, 39, 29, .55), 0 12px 28px rgba(0, 0, 0, .25);
+}
+.rl-plaque .rl-name, .rl-plaque .rl-price { text-shadow: 0 1px 0 rgba(255, 248, 235, .6); }
+.rl-plaque .rl-desc, .rl-plaque .mj-metal { color: #3a2e1d; }
+@media (min-width: 761px) {
+  .ring-label { width: min(330px, 88vw); }
+  .rl-plaque { padding: 8px 18px 10px; }
+  .rl-name { font-size: 28px; }
+  .rl-meaning { font-size: 14px; }
+  .rl-desc { font-size: 12.5px; line-height: 18px; margin-top: 4px; }
+  .rl-buy { margin-top: 8px; gap: 12px; }
+  .rl-price { font-size: 17px; }
+  .rl-add { height: 34px; padding: 0 14px; font-size: 12px; }
+  .rl-more { font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .ring-label { bottom: calc(1.6vh + 58px) !important; width: min(320px, 86vw); }
+  .rl-plaque { padding: 8px 14px 10px; }
+  .rl-name { font-size: 26px; }
+  .rl-buy { margin-top: 6px; }
+  .rl-add { height: 36px; }
+}
