@@ -1,0 +1,103 @@
+/* MAJNUNA — materials. A Moroccan hammam of bare stone, tadelakt plaster and glazed zellige.
+   Textures are generated from colours sampled from the maker's references (design-system/tools/make_textures.py). */
+:root {
+  --tex-stone: url("../textures/stone.webp");
+  --tex-tadelakt: url("../textures/tadelakt.webp");
+  --tex-stone-dark: url("../textures/stone-dark.webp");
+  --tex-star: url("../textures/zellige-star.webp");
+  --tex-wall: url("../textures/zellige-wall.webp");
+  --tex-check: url("../textures/zellige-check.webp");
+}
+
+/* the real textures replace the printed grain */
+body::before { display: none; }
+
+/* ---------- material classes ---------- */
+body, .m-stone { background: var(--surface) var(--tex-stone) 0 0 / 384px; }
+.m-tadelakt { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; }
+.m-stone-dark, [data-theme="dark"].site-footer { background: var(--surface) var(--tex-stone-dark) 0 0 / 384px; }
+.m-star { background: var(--zellige-deep) var(--tex-star) 0 0 / 288px; }
+.m-wall { background: var(--zellige-deep) var(--tex-wall) 0 0 / 320px; }
+.m-check { background: var(--zellige) var(--tex-check) 0 0 / 320px; }
+
+/* carved depth: anything cut into the stone */
+.m-carved { box-shadow: var(--shadow-niche); }
+
+/* ---------- header: a tadelakt band over a tile frieze ---------- */
+.site-header { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; border-bottom: 0; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; background: var(--zellige) var(--tex-check) 0 0 / 200px; box-shadow: 0 3px 6px rgba(40, 25, 10, .25); }
+
+/* ---------- tile bands: real checkerboard floor tiles ---------- */
+.mj-tileband { height: 40px; border-block: 0; background: var(--zellige) var(--tex-check) 0 0 / 320px; box-shadow: inset 0 3px 6px rgba(0, 0, 0, .25), inset 0 -2px 0 rgba(0, 0, 0, .2); }
+
+/* ---------- glazed buttons ---------- */
+.mj-btn-primary {
+  background: linear-gradient(165deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 42%), var(--zellige-deep) var(--tex-wall) -210px -230px / 8000px;
+  color: var(--on-zellige); border-color: var(--ink);
+  box-shadow: var(--shadow-glaze), var(--shadow-print);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+}
+.mj-btn-primary:hover { background: linear-gradient(165deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 46%), var(--zellige-deep) var(--tex-wall) -250px -260px / 8000px; box-shadow: var(--shadow-glaze), 4px 4px 0 var(--ink); }
+.mj-btn-primary:active { box-shadow: var(--shadow-glaze), 1px 1px 0 var(--ink); }
+.mj-btn:not(.mj-btn-primary):not(.mj-btn-link) { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; }
+.mj-btn:not(.mj-btn-primary):not(.mj-btn-link):hover { background: var(--surface-sunken) var(--tex-stone) 0 0 / 384px; }
+
+/* ---------- arches: carved niches lined with zellige ---------- */
+.mj-arch { background: var(--zellige-deep) var(--tex-wall) 50% 0 / 560px; box-shadow: none; }
+.mj-arch::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 18px 24px -8px rgba(20, 12, 4, .55), inset 0 -10px 18px -10px rgba(0, 0, 0, .35); pointer-events: none; }
+.mj-arch > svg { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .35)); }
+.mj-arch .ring-art { filter: url(#rough); }
+.hero-art .mj-arch, .gallery-main .mj-arch { background: var(--zellige-deep) var(--tex-star) 50% 0 / 560px; }
+.thumb .mj-arch { background-size: 120px; }
+.thumb[aria-current="true"] .mj-arch { background: var(--zellige-deep) var(--tex-star) 0 0 / 120px; outline: 0; }
+.ring-plate { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; box-shadow: 0 10px 18px rgba(0, 0, 0, .35), inset 0 -4px 8px rgba(80, 55, 25, .25); border-color: rgba(26, 39, 29, .6); }
+
+/* rings on the grid: lit like objects in a niche */
+.section-sunken .mj-arch { background: var(--zellige-deep) var(--tex-wall) 50% 0 / 560px; }
+
+/* ---------- sections ---------- */
+.section-sunken { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; box-shadow: inset 0 12px 16px -12px rgba(60, 40, 20, .4), inset 0 -12px 16px -12px rgba(60, 40, 20, .4); }
+.hero .sky { display: none; }
+
+/* chapter I: the name carved into a stone lintel */
+.madness .quote b { color: var(--zellige); }
+
+/* chapter II: three hammam walls */
+.step { border-color: rgba(0, 0, 0, .55); box-shadow: 6px 6px 0 var(--ink), var(--shadow-niche); }
+.step:nth-child(1) { background: var(--surface) var(--tex-stone-dark) 0 0 / 384px; color: #ecdcc0; }
+.step:nth-child(2) { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; color: var(--ink); }
+.step:nth-child(3) { background: var(--zellige-deep) var(--tex-wall) 0 0 / 320px; color: var(--on-zellige); }
+.step:nth-child(3)::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(8, 30, 20, .85)); z-index: 0; }
+.step > *:not(.step-sign) { position: relative; z-index: 1; }
+.step-sign { z-index: 1; }
+.step-burst { display: none; }
+.step:nth-child(1) .step-sign { color: #e08a62; }
+.step:nth-child(2) .step-sign { color: var(--brass-ink); }
+.step:nth-child(3) .step-sign { color: var(--tile-white); text-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+.step:nth-child(1) .label, .step:nth-child(3) .label { color: inherit; }
+
+/* chapter III: marks as tadelakt plaques */
+.mark-link { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; box-shadow: var(--shadow-niche); }
+.mark-link:hover { box-shadow: var(--shadow-print); }
+
+/* maker: photo pinned to the plaster */
+.pinned { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; }
+.pinned .ph { background: var(--zellige-deep) var(--tex-wall) 0 0 / 200px; color: var(--tile-white); text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+
+/* letters: a plaster panel set into a zellige wall */
+.letters-wall { background: var(--zellige-deep) var(--tex-star) 50% 0 / 480px; box-shadow: inset 0 16px 22px -10px rgba(0, 0, 0, .45); }
+.letters-wall > .mj-zellige { display: none; }
+.letters-wall .letters { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; }
+
+/* product page */
+.notebook { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; }
+.mj-input { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; }
+.mj-chip { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 384px; }
+.mj-chip[aria-pressed="true"] { background: linear-gradient(165deg, rgba(255, 255, 255, .22), transparent 45%), var(--zellige-deep) var(--tex-wall) -120px -120px / 2400px; border-color: var(--ink); color: var(--on-zellige); box-shadow: var(--shadow-glaze), var(--shadow-misprint); }
+.mj-seal { background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 200px; }
+.mj-seal-gold { background: var(--brass-soft); }
+.mj-seal-sold { background: var(--terracotta-soft); }
+.mj-seal-new { background: var(--zellige-soft); }
+
+/* footer: dark wet stone */
+.site-footer { border-top: 0; }

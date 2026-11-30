@@ -1,0 +1,188 @@
+/* MAJNUNA landing — the whole page is a hammam. */
+:root {
+  --tex-stone: url("../textures/stone.webp");
+  --tex-tadelakt: url("../textures/tadelakt.webp");
+  --tex-stone-dark: url("../textures/stone-dark.webp");
+  --tex-star: url("../textures/zellige-star.webp");
+  --tex-wall: url("../textures/zellige-wall.webp");
+  --tex-check: url("../textures/zellige-check.webp");
+  --arch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M8 400 L14.9 251.4 A46.8 46.8 0 0 1 10.2 175.4 A42.3 42.3 0 0 1 29.0 103.2 A40.4 40.4 0 0 1 67.9 46.7 A35.1 35.1 0 0 1 121.2 16.9 A34.2 34.2 0 0 1 179.0 16.1 A36.3 36.3 0 0 1 229.8 50.0 A37.7 37.7 0 0 1 269.7 104.0 A42.6 42.6 0 0 1 290.7 175.3 A44.0 44.0 0 0 1 285.2 251.4 L292 400 Z'/%3E%3C/svg%3E");
+  --wainscot: 30vh;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: #1e1f13; color: var(--ink); font-family: var(--font-sans); }
+body::before { display: none; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 200; background: var(--ink); color: var(--surface); padding: 8px 16px; }
+.skip:focus { left: 16px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* ================= THE HAMMAM (placeholder until the Gemini photo arrives) ================= */
+.hammam { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.hammam > * { position: absolute; }
+.hm-wall { inset: 0; background: var(--surface) var(--tex-stone) 0 0 / 420px; }
+/* the great doorway into the hot room */
+.hm-door { left: 50%; bottom: calc(var(--wainscot) - 2vh); width: min(52vw, 760px); height: min(74vh, 900px); transform: translateX(-50%);
+  -webkit-mask: var(--arch-mask) center / 100% 100% no-repeat; mask: var(--arch-mask) center / 100% 100% no-repeat;
+  background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 420px; padding: 22px 22px 0; }
+.hm-door-inner { width: 100%; height: 100%;
+  -webkit-mask: var(--arch-mask) center / 100% 100% no-repeat; mask: var(--arch-mask) center / 100% 100% no-repeat;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(255, 196, 120, .38), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 50% 35%, rgba(46, 129, 117, .25), transparent 70%),
+    linear-gradient(rgba(10, 14, 8, .55), rgba(10, 14, 8, .2)),
+    #1e1f13 var(--tex-stone-dark) 0 0 / 420px;
+  box-shadow: inset 0 40px 60px -10px rgba(0, 0, 0, .8); }
+/* side niches lined with star zellige */
+.hm-niche { bottom: calc(var(--wainscot) + 6vh); width: min(13vw, 190px); height: min(34vh, 380px);
+  -webkit-mask: var(--arch-mask) center / 100% 100% no-repeat; mask: var(--arch-mask) center / 100% 100% no-repeat;
+  background: linear-gradient(rgba(0, 0, 0, .45), transparent 40%), var(--zellige-deep) var(--tex-star) 50% 0 / 220px; }
+.hm-niche-l { left: 7vw; } .hm-niche-r { right: 7vw; }
+/* zellige wainscot, checker frieze and wet floor */
+.hm-wainscot { left: 0; right: 0; bottom: 0; height: var(--wainscot); background: linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .35)), var(--zellige-deep) var(--tex-wall) 0 0 / 360px; }
+.hm-frieze { left: 0; right: 0; bottom: var(--wainscot); height: 26px; background: var(--zellige) var(--tex-check) 0 0 / 260px; box-shadow: 0 -4px 10px rgba(60, 40, 20, .35); }
+.hm-floor { left: 0; right: 0; bottom: 0; height: 7vh; background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .55)), #1e1f13 var(--tex-stone-dark) 0 0 / 420px; box-shadow: 0 -2px 0 rgba(255, 255, 255, .06); }
+/* light falling from star-shaped skylights */
+.hm-beams { inset: 0; mix-blend-mode: screen; pointer-events: none; }
+.hm-beams span { position: absolute; top: -10vh; left: var(--x); width: 9vw; height: 95vh; transform: translateX(-50%) skewX(-12deg); transform-origin: top;
+  background: linear-gradient(rgba(255, 236, 196, .38), rgba(255, 236, 196, .12) 55%, transparent); filter: blur(14px); animation: beam 9s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes beam { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+/* the real photo, when it exists, covers the placeholder */
+.hm-photo { inset: 0; }
+.hm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hm-vignette { inset: 0; background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(12, 10, 4, .55)); pointer-events: none; }
+.hm-steam { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ================= HEADER: logo + name ================= */
+.lp-header { position: fixed; z-index: 10; top: 0; left: 0; right: 0; height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
+  background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 420px; box-shadow: 0 4px 14px rgba(40, 25, 10, .35); }
+.lp-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: var(--zellige) var(--tex-check) 0 0 / 220px; box-shadow: 0 3px 6px rgba(0, 0, 0, .3); }
+.lp-nav { display: flex; gap: var(--space-8); align-items: center; height: 64px; padding: 0 var(--space-12); }
+.lp-nav-r { justify-content: flex-end; }
+.lp-nav a { font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
+.lp-nav a:hover { color: var(--terracotta); }
+.bag-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 6px; border-radius: 48% 52% 50% 50%; background: var(--ink); color: var(--surface-raised); font-size: 11px; letter-spacing: 0; transition: transform .3s, background .3s; }
+.bag-count.bump { transform: scale(1.4) rotate(-8deg); background: var(--terracotta); }
+/* the brand hangs below the band like a carved plaque */
+.lp-brand { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 40px 16px; margin-top: 0; text-decoration: none; color: var(--ink);
+  background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 420px; border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-shadow: 4px 4px 0 var(--ink), 0 14px 26px rgba(30, 18, 6, .35); }
+.lp-logo { width: 44px; height: 55px; color: var(--brass-ink); filter: drop-shadow(1px 1px 0 rgba(255, 255, 255, .5)); }
+.lp-word { font-family: var(--font-serif); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: 38px; line-height: 1; font-weight: 400; letter-spacing: .28em; padding-left: .28em; margin-top: 6px; }
+.lp-tag { font-family: var(--font-serif); font-style: italic; font-size: 15px; color: var(--ink-muted); }
+
+/* ================= STAGE ================= */
+.stage { position: fixed; inset: 0; z-index: 5; }
+#rings { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; outline: none; }
+#rings.dragging { cursor: grabbing; }
+
+/* the label that appears when a ring reaches the middle */
+.ring-label { position: absolute; left: 50%; top: 60%; width: min(440px, 90vw); transform: translate(-50%, 0); pointer-events: none; }
+.rl-plaque { position: relative; pointer-events: auto; padding: var(--space-4) var(--space-8) var(--space-4); text-align: center;
+  background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 420px; border: 1.5px solid var(--ink);
+  border-radius: var(--radius-md) var(--radius-sm) var(--radius-md) var(--radius-sm) / var(--radius-sm) var(--radius-md) var(--radius-sm) var(--radius-md);
+  box-shadow: 5px 5px 0 var(--ink), 0 20px 40px rgba(0, 0, 0, .4);
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.ring-label.out .rl-plaque { opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; }
+.rl-plaque::before { content: ""; position: absolute; left: 50%; top: -9px; width: 16px; height: 16px; margin-left: -8px; background: var(--brass);
+  clip-path: polygon(50% 0, 62% 26%, 92% 22%, 78% 50%, 92% 78%, 62% 74%, 50% 100%, 38% 74%, 8% 78%, 22% 50%, 8% 22%, 38% 26%); }
+.rl-seal { position: absolute; top: -14px; right: -10px; }
+.rl-seal[hidden] { display: none; }
+.rl-metal { justify-content: center; }
+.rl-name { margin: var(--space-1) 0 0; font-family: var(--font-serif); font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 300; font-size: 40px; line-height: 1.05; }
+.rl-meaning { margin: 2px 0 0; font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--terracotta); }
+.rl-desc { margin: var(--space-2) auto 0; font-size: 14px; line-height: 22px; color: var(--ink-muted); max-width: 360px; }
+.rl-buy { display: flex; align-items: center; justify-content: center; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-3); }
+.rl-price { font-size: 22px; font-weight: 500; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.rl-add { height: 44px; padding: 0 var(--space-6); }
+
+/* glazed tile buttons (same glaze as the design system) */
+.mj-btn-primary {
+  background: linear-gradient(165deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 42%), var(--zellige-deep) var(--tex-wall) -210px -230px / 8000px;
+  color: var(--on-zellige); border-color: var(--ink); box-shadow: var(--shadow-glaze), var(--shadow-print); text-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.mj-btn-primary:hover { background: linear-gradient(165deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 46%), var(--zellige-deep) var(--tex-wall) -250px -260px / 8000px; }
+.mj-btn-link { color: var(--zellige); }
+
+/* controls: two glazed tiles and a row of stars */
+.lp-controls { position: absolute; left: 50%; bottom: calc(1.6vh + 20px); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-6); }
+.lp-arrow { width: 52px; height: 52px; border: 1.5px solid rgba(0, 0, 0, .7); border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; cursor: pointer; color: var(--tile-white); font-size: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .3), transparent 50%), var(--zellige-deep) var(--tex-wall) -300px -300px / 6000px;
+  box-shadow: var(--shadow-glaze), 3px 3px 0 #000; transition: transform .12s; }
+.lp-arrow:hover { transform: translate(-1px, -1px); }
+.lp-arrow:active { transform: translate(2px, 2px); box-shadow: var(--shadow-glaze), 1px 1px 0 #000; }
+.lp-dots { display: flex; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(20, 16, 8, .45); backdrop-filter: blur(4px); }
+.lp-dot { width: 16px; height: 16px; padding: 0; border: 0; background: none; color: rgba(243, 241, 234, .45); cursor: pointer; transition: color .3s, transform .3s; }
+.lp-dot svg { width: 100%; height: 100%; display: block; }
+.lp-dot[aria-selected="true"] { color: var(--brass); transform: scale(1.35) rotate(22deg); }
+.lp-hint { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); margin: 0; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: rgba(243, 241, 234, .8); text-shadow: 0 1px 3px rgba(0, 0, 0, .8); white-space: nowrap; transition: opacity 1s; }
+.lp-hint.gone { opacity: 0; }
+
+/* loading */
+.lp-loading { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 14px; background: #1e1f13 var(--tex-stone-dark) 0 0 / 420px; color: var(--brass); font-family: var(--font-serif); font-style: italic; font-size: 18px; transition: opacity .9s ease; }
+.lp-loading svg { width: 64px; height: 80px; animation: breathe 1.8s ease-in-out infinite; }
+.lp-loading.done { opacity: 0; pointer-events: none; }
+@keyframes breathe { 50% { opacity: .45; transform: scale(.94); } }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: 20px; z-index: 60; transform: translate(-50%, 160%); background: var(--ink); color: var(--surface-raised); padding: 12px 24px; border-radius: var(--radius-md) var(--radius-sm); box-shadow: var(--shadow-misprint); font-size: 14px; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.toast.show { transform: translate(-50%, 0); }
+
+/* ================= MOBILE ================= */
+@media (max-width: 760px) {
+  :root { --wainscot: 24vh; }
+  .lp-header { height: 52px; grid-template-columns: 1fr auto 1fr; }
+  .lp-nav { padding: 0 var(--space-4); height: 52px; gap: var(--space-4); }
+  .lp-nav-l a:nth-child(2), .lp-nav-r a:first-child { display: none; }
+  .lp-brand { padding: 10px 18px 10px; }
+  .lp-logo { width: 30px; height: 38px; }
+  .lp-word { font-size: 24px; letter-spacing: .2em; padding-left: .2em; }
+  .lp-tag { font-size: 12px; }
+  .hm-door { width: 86vw; height: 62vh; }
+  .hm-niche { display: none; }
+  .ring-label { top: auto !important; bottom: calc(3vh + 64px); }
+  .rl-plaque { padding: var(--space-4) var(--space-4) var(--space-4); }
+  .rl-name { font-size: 34px; }
+  .rl-desc { display: none; }
+  .lp-hint { display: none; }
+  .lp-controls { bottom: 1.6vh; gap: var(--space-3); }
+  .lp-arrow { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .hm-beams span { animation: none; } }
+
+/* ================= WITH THE REAL PHOTO ================= */
+/* where the doorway sits in bg/hammam-desktop.jpg (image pixels) — landing.js reads the same numbers */
+.has-photo .hm-wall, .has-photo .hm-door, .has-photo .hm-niche, .has-photo .hm-wainscot, .has-photo .hm-frieze, .has-photo .hm-floor, .has-photo .hm-beams { display: none; }
+.hm-photo { overflow: hidden; }
+.hm-photo img { object-position: 50% 50%; transform: scale(1.04) translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px)); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); animation: breathe-photo 24s ease-in-out infinite alternate; }
+@keyframes breathe-photo { to { scale: 1.025; } }
+.has-photo .hm-vignette { background: radial-gradient(ellipse 80% 70% at 50% 45%, transparent 50%, rgba(10, 6, 2, .55)), linear-gradient(transparent 70%, rgba(10, 8, 4, .35)); }
+
+/* the header dissolves: the name hangs on the dark ceiling, under the star skylights */
+.has-photo .lp-header { background: none; box-shadow: none; height: auto; }
+.has-photo .lp-header::after { display: none; }
+.has-photo .lp-nav { height: auto; padding-top: 18px; gap: var(--space-3); }
+.has-photo .lp-nav a { padding: 7px 14px; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; background: var(--surface-raised) var(--tex-tadelakt) 0 0 / 300px; border: 1px solid rgba(26, 39, 29, .5); box-shadow: 2px 2px 0 rgba(26, 39, 29, .55); }
+.has-photo .lp-brand { margin-top: 36px; padding: 0; background: none; border: 0; box-shadow: none; color: #f3ead8; text-shadow: 0 2px 10px rgba(0, 0, 0, .75); }
+.has-photo .lp-logo { width: 36px; height: 45px; color: #e0b45e; filter: drop-shadow(0 0 10px rgba(255, 210, 130, .55)); }
+.has-photo .lp-word { font-size: 40px; font-weight: 300; }
+.has-photo .lp-tag { color: #e0c79a; }
+@media (max-width: 760px) {
+  .has-photo .lp-nav { padding-top: 12px; }
+  .has-photo .lp-nav a { padding: 5px 10px; font-size: 10px; letter-spacing: .16em; }
+  .has-photo .lp-brand { margin-top: 12px; }
+  .has-photo .lp-logo { width: 26px; height: 33px; }
+  .has-photo .lp-word { font-size: 24px; letter-spacing: .18em; padding-left: .18em; }
+  .has-photo .lp-tag { font-size: 12px; }
+}
+
+/* compact label: name, meaning and one line of story, so the ring above it stays in full view */
+@media (min-width: 761px) {
+  .ring-label { width: min(400px, 90vw); }
+  .rl-plaque { padding: 12px 24px 12px; }
+  .rl-name { font-size: 34px; }
+  .rl-meaning { font-size: 15px; }
+  .rl-desc { font-size: 13px; line-height: 19px; margin-top: 6px; }
+  .rl-buy { margin-top: 10px; gap: 14px; }
+  .rl-price { font-size: 19px; }
+  .rl-add { height: 38px; padding: 0 18px; font-size: 13px; }
+}

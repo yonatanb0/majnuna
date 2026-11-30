@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAJNUNA — Alchemy for the lovesick</title>
+<meta name="description" content="Handmade Middle Eastern rings. Step into the hammam: MAJNUNA turns gold into love.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/materials.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/home.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="scroll-page">
+<a class="skip" href="#ring-label">Skip to the rings</a>
+
+<!-- The logo: a lobed arch holding a ring with a star-cut stone -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 120 150">
+    <path d="M6 148 L9 92 A19 19 0 0 1 8 62 A17 17 0 0 1 16 34 A16 16 0 0 1 32 14 A14 14 0 0 1 52 4 A13 13 0 0 1 72 4 A14 14 0 0 1 90 15 A15 15 0 0 1 104 34 A17 17 0 0 1 112 62 A18 18 0 0 1 111 92 L114 148" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="98" r="26" fill="none" stroke="currentColor" stroke-width="5.5"/>
+    <g transform="translate(60 62)"><rect x="-9" y="-9" width="18" height="18" fill="currentColor"/><rect x="-9" y="-9" width="18" height="18" fill="currentColor" transform="rotate(45)"/></g>
+    <path d="M52 71 L60 72 L68 71" stroke="currentColor" stroke-width="3" fill="none"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="currentColor"/><rect x="5" y="5" width="14" height="14" fill="currentColor" transform="rotate(45 12 12)"/></symbol>
+</svg>
+
+<section class="hero-wrap" id="top">
+<!-- ============ THE HAMMAM ============ -->
+<div class="hammam" aria-hidden="true">
+  <!-- placeholder bathhouse built from the material textures -->
+  <div class="hm-wall"></div>
+  <div class="hm-door"><div class="hm-door-inner"></div></div>
+  <div class="hm-niche hm-niche-l"></div>
+  <div class="hm-niche hm-niche-r"></div>
+  <div class="hm-wainscot"></div>
+  <div class="hm-frieze"></div>
+  <div class="hm-floor"></div>
+  <!-- star-shaped skylights and their light shafts -->
+  <div class="hm-beams">
+    <span style="--x:22%;--d:0s"></span><span style="--x:50%;--d:-3s"></span><span style="--x:78%;--d:-6s"></span>
+  </div>
+  <!-- the Gemini bathhouse image goes here: bg/hammam-desktop.jpg and bg/hammam-mobile.jpg -->
+  <picture class="hm-photo">
+    <img src="bg/hammam-desktop.jpg" alt="">
+  </picture>
+  <div class="hm-vignette"></div>
+  <canvas class="hm-steam"></canvas>
+</div>
+
+<!-- ============ HEADER: logo + name ============ -->
+<header class="lp-header">
+  <nav class="lp-nav lp-nav-l" aria-label="Main">
+    <a href="#collection">Shop</a>
+    <a href="#story">The story</a>
+  </nav>
+  <a class="lp-brand" href="landing.html" aria-label="MAJNUNA home">
+    <svg class="lp-logo"><use href="#logo"/></svg>
+    <span class="lp-word">MAJNUNA</span>
+    <span class="lp-tag">Alchemy for the lovesick</span>
+  </a>
+  <nav class="lp-nav lp-nav-r" aria-label="Bag">
+    <a href="#workshop">Workshop</a>
+    <a href="#" class="lp-bag">Bag<span class="bag-count">0</span></a>
+  </nav>
+</header>
+
+<!-- ============ THE RINGS ============ -->
+<main class="stage">
+  <canvas id="rings" aria-label="MAJNUNA rings flying across the hammam. Use the arrows to move between rings."></canvas>
+
+  <section class="ring-label" id="ring-label" aria-live="polite" aria-atomic="true">
+    <div class="rl-plaque">
+      <span class="mj-seal rl-seal" hidden></span>
+      <span class="rl-metal mj-metal"><span class="mj-metal-sign" aria-hidden="true"></span><span class="rl-metal-name"></span></span>
+      <h1 class="rl-name"></h1>
+      <p class="rl-meaning"></p>
+      <p class="rl-desc"></p>
+      <div class="rl-buy">
+        <span class="rl-price"></span>
+        <button class="mj-btn mj-btn-primary rl-add">Add to bag</button>
+        <a class="mj-btn mj-btn-link rl-more" href="#collection">See the collection</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="lp-controls">
+    <button class="lp-arrow lp-prev" aria-label="Previous ring"><span aria-hidden="true">←</span></button>
+    <div class="lp-dots" role="tablist" aria-label="Rings"></div>
+    <button class="lp-arrow lp-next" aria-label="Next ring"><span aria-hidden="true">→</span></button>
+  </div>
+  <p class="lp-hint">Drag the ring to turn it · swipe or use ← → to travel</p>
+  <div class="lp-loading" aria-hidden="true"><svg><use href="#logo"/></svg><span>Lighting the hammam…</span></div>
+</main>
+<a class="scroll-cue" href="#collection" aria-label="Scroll to the collection"><span>The collection</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+</section>
+
+<div class="mj-tileband" aria-hidden="true"></div>
+
+<!-- ============ THE COLLECTION ============ -->
+<section class="section section-sunken" id="collection">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="label chapter"><svg class="mj-star" aria-hidden="true"><use href="#star"/></svg>The collection</span>
+        <h2 class="h2">Ten rings, made <em>roughly</em>, by hand</h2>
+      </div>
+      <p class="muted" style="max-width:360px">Silver melted, folded and burned, each holding a stone found rather than cut. Choose a ring to call it into the hammam.</p>
+    </div>
+    <div class="ring-grid" id="ring-grid"></div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER I: THE NAME ============ -->
+<section class="section madness" id="story">
+  <div class="wrap">
+    <span class="label chapter"><svg class="mj-star" aria-hidden="true"><use href="#star"/></svg>Chapter I · The madness<svg class="mj-star" aria-hidden="true"><use href="#star"/></svg></span>
+    <div><span class="mj-mark" aria-hidden="true">مجنونة</span></div>
+    <p class="quote"><b>MAJNUNA</b>: the one who is mad with love. In the old poem, Majnun loved Layla so completely he wandered the desert writing her verses in the sand. These rings are made in that same state.</p>
+    <div class="mj-divider" aria-hidden="true"><svg class="mj-star"><use href="#star"/></svg><svg class="mj-star"><use href="#star"/></svg></div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER II: THE WORKSHOP ============ -->
+<section class="section" id="workshop" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="label chapter"><svg class="mj-star" aria-hidden="true"><use href="#star"/></svg>Chapter II · The workshop</span>
+        <h2 class="h2">Three steps of <em>alchemy</em></h2>
+      </div>
+      <p class="muted" style="max-width:360px">No molds and no machines. Each ring passes through fire, hammer and stone, and keeps a little of each.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-sign" aria-hidden="true">&#x1F702;&#xFE0E;</span><span class="label">01</span><h3 class="h2">Fire</h3><p>Silver is melted, fused and scorched until its surface ripples and blackens.</p></div>
+      <div class="step"><span class="step-sign" aria-hidden="true">&#x2609;</span><span class="label">02</span><h3 class="h2">Hammer</h3><p>Folded, bent and hammered by hand. Every dent is a decision, so no two rings come out the same.</p></div>
+      <div class="step"><span class="step-sign" aria-hidden="true">&#x2736;</span><span class="label">03</span><h3 class="h2">Stone</h3><p>A raw stone, chosen for its markings, is set in a bezel shaped around it by hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LETTERS ============ -->
+<section class="section letters-wall">
+  <div class="wrap">
+    <div class="letters">
+      <span class="mj-mark" aria-hidden="true">مجنونة</span>
+      <h2 class="h2">Letters from the <em>workshop</em></h2>
+      <p class="muted">New rings, the stories behind them, and a first look at pieces before they leave the bench. Once a month, nothing else.</p>
+      <form class="mj-field letters-form" novalidate>
+        <label class="mj-label" for="email">Your email</label>
+        <div class="mj-field-row">
+          <input class="mj-input" id="email" type="email" placeholder="you@example.com" autocomplete="email">
+          <button class="mj-btn" type="submit">Write to me</button>
+        </div>
+        <span class="mj-help" aria-live="polite">You can leave anytime.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="mj-tileband" aria-hidden="true"></div>
+<footer class="site-footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand"><a class="wordmark" href="#top">MAJNUNA</a><p>Alchemy for the lovesick. Rings of melted silver and raw stone, made by hand.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#collection">All rings</a></li><li><a href="#top">The hammam</a></li></ul></div>
+      <div><h4>Story</h4><ul><li><a href="#story">The name</a></li><li><a href="#workshop">The workshop</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><span>Instagram (soon)</span></li><li><span>Email (soon)</span></li></ul></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MAJNUNA</span><span>Preview · texts, prices and 3D rings are placeholders</span></div>
+  </div>
+</footer>
+
+
+<div class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Aref+Ruqaa:wght@400;700&display=swap");
+
+/* MAJNUNA — "Alchemy for the lovesick". Expects tokens.css. Prefix: mj- */
+body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 26px; background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* paper grain — printed, never glossy */
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .16; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+[data-theme="dark"] body::before { mix-blend-mode: screen; opacity: .07; }
+
+.mj-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; padding: var(--space-6); }
+.mj-stack { display: flex; flex-direction: column; gap: var(--space-2); }
+.mj-serif { font-family: var(--font-serif); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.mj-label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-muted); }
+.mj-mark { font-family: var(--font-ruqaa); font-size: 44px; line-height: 1.2; color: var(--brass); display: inline-block; transform: rotate(var(--tilt-right)); }
+
+/* Button — hand-cut corners, printed shadow */
+.mj-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font-family: var(--font-sans); font-size: 14px; font-weight: 500; letter-spacing: .1em; height: 48px; padding: 0 var(--space-8);
+  border: 1.5px solid var(--ink); border-radius: var(--radius-md) var(--radius-sm) var(--radius-md) var(--radius-sm) / var(--radius-sm) var(--radius-md) var(--radius-sm) var(--radius-md);
+  background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; transition: transform .12s, box-shadow .12s, background .2s; }
+.mj-btn:hover { background: var(--surface-sunken); }
+.mj-btn-primary { background: var(--zellige); color: var(--on-zellige); box-shadow: var(--shadow-print); }
+.mj-btn-primary:hover { background: var(--zellige); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.mj-btn-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.mj-btn-link { border-color: transparent; padding: 0 var(--space-1); height: auto; color: var(--zellige); text-decoration: underline wavy; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.mj-btn-link:hover { background: transparent; color: var(--terracotta); }
+.mj-btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
+.mj-btn:focus-visible, .mj-chip:focus-visible, .mj-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Seal — a stamped pebble, slightly crooked */
+.mj-seal { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 var(--space-3); font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
+  border: 1.5px solid currentColor; border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%; background: var(--surface-raised); color: var(--ink); transform: rotate(var(--tilt-left)); }
+.mj-seal-gold { background: var(--brass-soft); color: var(--brass-ink); box-shadow: var(--shadow-misprint); }
+.mj-seal-sold { background: var(--terracotta-soft); color: var(--terracotta); }
+.mj-seal-new { background: var(--zellige-soft); color: var(--zellige); }
+
+/* Eight-pointed star (two squares) */
+.mj-star { width: 1em; height: 1em; display: inline-block; flex: none; }
+.mj-star rect { fill: currentColor; }
+
+/* Metal mark — the alchemical sign of the metal */
+.mj-metal { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-muted); }
+.mj-metal-sign { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--brass); border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%; color: var(--brass-ink); font-size: 15px; letter-spacing: 0; font-family: "Segoe UI Symbol", "Noto Sans Symbols", var(--font-serif); }
+
+/* Lobed arch — carved Moroccan arch, nine hand-drawn lobes */
+.mj-arch { position: relative; aspect-ratio: 3 / 4; background: var(--surface-sunken); display: grid; place-items: center; overflow: hidden;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M8 400 L14.9 251.4 A46.8 46.8 0 0 1 10.2 175.4 A42.3 42.3 0 0 1 29.0 103.2 A40.4 40.4 0 0 1 67.9 46.7 A35.1 35.1 0 0 1 121.2 16.9 A34.2 34.2 0 0 1 179.0 16.1 A36.3 36.3 0 0 1 229.8 50.0 A37.7 37.7 0 0 1 269.7 104.0 A42.6 42.6 0 0 1 290.7 175.3 A44.0 44.0 0 0 1 285.2 251.4 L292 400 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M8 400 L14.9 251.4 A46.8 46.8 0 0 1 10.2 175.4 A42.3 42.3 0 0 1 29.0 103.2 A40.4 40.4 0 0 1 67.9 46.7 A35.1 35.1 0 0 1 121.2 16.9 A34.2 34.2 0 0 1 179.0 16.1 A36.3 36.3 0 0 1 229.8 50.0 A37.7 37.7 0 0 1 269.7 104.0 A42.6 42.6 0 0 1 290.7 175.3 A44.0 44.0 0 0 1 285.2 251.4 L292 400 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.mj-arch img { width: 100%; height: 100%; object-fit: cover; }
+.mj-arch-wrap { position: relative; }
+.mj-arch-wrap > .mj-seal { position: absolute; top: 14px; right: 4px; z-index: 1; }
+
+/* Sun disc ☉ — placeholder ring */
+.mj-sun { width: 42%; aspect-ratio: 1; border-radius: 49% 51% 48% 52% / 52% 49% 51% 48%; border: 7px solid var(--brass); display: grid; place-items: center; box-sizing: border-box; }
+.mj-sun::after { content: ""; width: 14%; aspect-ratio: 1; border-radius: 50%; background: var(--brass); }
+
+/* Product card */
+.mj-card { width: 240px; display: flex; flex-direction: column; gap: var(--space-3); color: inherit; text-decoration: none; }
+.mj-card-name { margin: 0; font-family: var(--font-serif); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: 28px; line-height: 34px; font-weight: 400; transition: color .2s; }
+.mj-card:hover .mj-card-name { color: var(--zellige); }
+.mj-card-meta { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.mj-price { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+
+/* Size picker — pebbles */
+.mj-sizes { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.mj-chip { min-width: 46px; height: 44px; padding: 0 var(--space-3); border: 1.5px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font-family: var(--font-sans); font-size: 14px; cursor: pointer;
+  border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+.mj-chip:nth-child(2n) { border-radius: 54% 46% 48% 52% / 45% 55% 47% 53%; }
+.mj-chip:hover:not([disabled]) { border-color: var(--ink); }
+.mj-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); box-shadow: var(--shadow-misprint); }
+.mj-chip[disabled] { color: var(--ink-muted); text-decoration: line-through; border-style: dashed; cursor: not-allowed; }
+
+/* Field */
+.mj-field { display: flex; flex-direction: column; gap: var(--space-2); max-width: 440px; }
+.mj-field-row { display: flex; gap: var(--space-2); }
+.mj-input { flex: 1; min-width: 0; height: 48px; padding: 0 var(--space-4); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--ink); font-family: var(--font-sans); font-size: 16px; }
+.mj-input::placeholder { color: var(--ink-muted); }
+.mj-help { font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+.mj-help-error { color: var(--terracotta); }
+.mj-help-ok { color: var(--zellige); }
+
+/* Star divider */
+.mj-divider { display: flex; align-items: center; gap: var(--space-3); color: var(--brass); }
+.mj-divider::before, .mj-divider::after { content: ""; flex: 1; height: 0; border-top: 1.5px solid var(--line-strong); border-radius: 50%; }
+.mj-divider .mj-star { width: 18px; height: 18px; }
+.mj-divider .mj-star:nth-child(2) { width: 12px; height: 12px; color: var(--terracotta); }
+
+/* Tile band — zellige floor meets 1950s diner checkerboard */
+.mj-tileband { height: 28px; background: repeating-conic-gradient(var(--zellige) 0 25%, var(--surface-raised) 0 50%) 0 0 / 28px 28px; border-block: 1.5px solid var(--ink); }
+.mj-tileband-teal { background-image: repeating-conic-gradient(var(--teal) 0 25%, var(--surface-raised) 0 50%); }
+
+/* Zellige field — star-and-cross tiles, each glazed a little differently (filled by zellige.js) */
+.mj-zellige { position: relative; overflow: hidden; background: var(--surface); }
+.mj-zellige > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mj-zellige .z1 { fill: var(--zellige); }
+.mj-zellige .z2 { fill: var(--zellige-deep); }
+.mj-zellige .z3 { fill: var(--teal); }

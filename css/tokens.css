@@ -1,0 +1,75 @@
+/* MAJNUNA — generated from design-system/project/tokens.json. Edit tokens.json, then regenerate. */
+:root, [data-theme="light"] {
+  --surface: #e1ccaa;
+  --surface-raised: #ecdcc0;
+  --surface-sunken: #cba87d;
+  --ink: #1a271d;
+  --ink-muted: #4b3b25;
+  --line: #c2a77f;
+  --line-strong: #7a6446;
+  --zellige: #185a3b;
+  --zellige-deep: #10482b;
+  --zellige-soft: #d5e3d6;
+  --on-zellige: #f3f1ea;
+  --teal: #2e8175;
+  --tile-white: #f3f1ea;
+  --grout: #b9b3a3;
+  --brass: #c4973f;
+  --brass-ink: #6b4e16;
+  --brass-soft: #f0dfb4;
+  --terracotta: #8e3d1e;
+  --terracotta-soft: #f6e2d8;
+  --focus: var(--zellige);
+  --shadow-print: 3px 3px 0 #1a271d;
+  --shadow-misprint: 2px 2px 0 #8e3d1e;
+  --shadow-niche: inset 0 10px 18px -6px rgba(60,40,20,.45);
+  --shadow-glaze: inset 0 -3px 0 rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.28);
+}
+[data-theme="dark"] {
+  --surface: #1e1f13;
+  --surface-raised: #262a1c;
+  --surface-sunken: #323624;
+  --ink: #ecdcc0;
+  --ink-muted: #b7a888;
+  --line: #3a3d2a;
+  --line-strong: #7d7a5e;
+  --zellige: #7cc0a0;
+  --zellige-deep: #185a3b;
+  --zellige-soft: #1c3a2c;
+  --on-zellige: #1e1f13;
+  --teal: #5fb0a3;
+  --tile-white: #e4dfd2;
+  --grout: #4a4a3a;
+  --brass: #e0b45e;
+  --brass-ink: #e0b45e;
+  --brass-soft: #3a3020;
+  --terracotta: #e08a62;
+  --terracotta-soft: #3a2318;
+  --focus: var(--zellige);
+  --shadow-print: 3px 3px 0 #000000;
+  --shadow-misprint: 2px 2px 0 #e08a62;
+  --shadow-niche: inset 0 10px 18px -6px rgba(0,0,0,.6);
+  --shadow-glaze: inset 0 -3px 0 rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.18);
+}
+:root {
+  --font-serif: Fraunces, Georgia, serif;
+  --font-sans: Jost, Futura, system-ui, sans-serif;
+  --font-ruqaa: "Aref Ruqaa", serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-none: 0;
+  --radius-sm: 3px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --tilt-left: -3deg;
+  --tilt-right: 2deg;
+  --tilt-slight: -0.8deg;
+}
