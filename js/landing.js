@@ -262,16 +262,7 @@ function frame(now) {
     glintGeo.attributes.position.needsUpdate = true;
   }
 
-  // keep the label under the ring in the middle (desktop)
-  if (!view.mobile) {
-    // measure the ring in the middle and hang the label just below its lowest point
-    const mid = items.find((it) => Math.abs(delta(it.k)) < .5);
-    let bottomY;
-    if (mid) { midBox.setFromObject(mid.pivot); bottomY = (-new THREE.Vector3(mid.pivot.position.x, midBox.min.y, midBox.max.z).project(camera).y * .5 + .5) * H; }
-    else { const c = place(0); bottomY = (-new THREE.Vector3(c.p.x, c.p.y - 1.95 * c.s, c.p.z).project(camera).y * .5 + .5) * H; }
-    labelTop += (Math.min(bottomY + 46, H - label.offsetHeight - 100) - labelTop) * .2;   // a clear gap below the ring
-    label.style.top = labelTop + 'px';
-  }
+  // (the label is a fixed strip above the arrows on desktop and a card on phones: placed by CSS, never over the ring)
 
   if (heroVisible) { renderer.render(scene, camera); drawSteam(now); }
   if (first) { first = false; setTimeout(() => document.querySelector('.lp-loading').classList.add('done'), 350); }

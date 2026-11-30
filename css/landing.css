@@ -214,3 +214,21 @@ body::before { display: none; }
   .rl-buy { margin-top: 6px; }
   .rl-add { height: 36px; }
 }
+
+/* ===== desktop label = a slim strip above the arrows, so the doorway and its ring are never covered ===== */
+@media (min-width: 761px) {
+  .ring-label { top: auto !important; bottom: calc(1.6vh + 20px + 52px + 16px); width: min(780px, 92vw); }
+  .rl-plaque { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "metal desc buy" "name desc buy" "meaning desc buy";
+    align-items: center; column-gap: 22px; row-gap: 0; padding: 8px 18px 8px 20px; text-align: left; }
+  .rl-plaque::before { left: 28px; margin-left: 0; }
+  .rl-metal { grid-area: metal; justify-content: flex-start; font-size: 10px; }
+  .rl-metal .mj-metal-sign { width: 20px; height: 20px; font-size: 12px; }
+  .rl-name { grid-area: name; margin: 0; font-size: 26px; line-height: 1.1; white-space: nowrap; }
+  .rl-meaning { grid-area: meaning; margin: 0; font-size: 13px; white-space: nowrap; }
+  .rl-desc { grid-area: desc; margin: 0; max-width: none; font-size: 12.5px; line-height: 18px; padding-left: 20px; border-left: 1px solid rgba(26, 39, 29, .25);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .rl-buy { grid-area: buy; margin: 0; flex-wrap: nowrap; gap: 12px; }
+  .rl-more { display: none; }
+  .rl-seal { top: -12px; right: 14px; }
+  .lp-hint { display: none; }
+}
